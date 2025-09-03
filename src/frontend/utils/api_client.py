@@ -76,7 +76,7 @@ class APIClient:
         """Create a new todo"""
         response = self.session.post(
             f"{self.base_url}/api/todos/",
-            json=todo_data.model_dump()
+            json=todo_data.model_dump(mode='json')
         )
         data = self._handle_response(response)
         
@@ -86,7 +86,7 @@ class APIClient:
         """Update an existing todo"""
         response = self.session.put(
             f"{self.base_url}/api/todos/{todo_id}",
-            json=todo_update.model_dump(exclude_unset=True)
+            json=todo_update.model_dump(exclude_unset=True, mode='json')
         )
         data = self._handle_response(response)
         
@@ -112,7 +112,7 @@ class APIClient:
         
         response = self.session.post(
             f"{self.base_url}/api/chat/message",
-            json=request_data.model_dump()
+            json=request_data.model_dump(mode='json')
         )
         data = self._handle_response(response)
         
@@ -122,7 +122,7 @@ class APIClient:
         """Confirm todo creation"""
         response = self.session.post(
             f"{self.base_url}/api/chat/confirm",
-            json=confirmation.model_dump()
+            json=confirmation.model_dump(mode='json')
         )
         data = self._handle_response(response)
         
