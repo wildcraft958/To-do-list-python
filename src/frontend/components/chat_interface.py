@@ -3,7 +3,7 @@ Chat interface component for natural language todo creation.
 """
 import streamlit as st
 from typing import Optional
-from datetime import datetime
+from datetime import datetime, time
 
 from src.frontend.utils import (
     get_api_client, add_chat_message, set_pending_todo, clear_pending_todo,
@@ -131,11 +131,15 @@ def render_todo_confirmation():
                 format_func=lambda x: {1: "Low", 2: "Medium", 3: "High", 4: "Urgent"}[x]
             )
             
-            due_date = st.datetime_input(
+            due_date = st.date_input(
                 "Due Date",
-                value=todo.due_date if todo.due_date else None,
+                value=todo.due_date.date() if todo.due_date else None,
                 help="Leave empty for no due date"
             )
+            
+            # Convert date back to datetime for consistency
+            if due_date:
+                due_date = datetime.combine(due_date, time(23, 59))
         
         # Confirmation buttons
         col1, col2, col3 = st.columns(3)
