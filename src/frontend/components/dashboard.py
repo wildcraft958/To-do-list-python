@@ -7,7 +7,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import pandas as pd
 
-from ..utils import get_api_client, set_error, get_error, clear_error
+from src.frontend.utils import get_api_client, set_error, get_error, clear_error
 
 
 def render_dashboard():

@@ -5,11 +5,11 @@ import streamlit as st
 from typing import Optional
 from datetime import datetime
 
-from ..utils import (
+from src.frontend.utils import (
     get_api_client, add_chat_message, set_pending_todo, clear_pending_todo,
     set_error, clear_error, get_error, add_todo
 )
-from ...shared.schemas import TodoConfirmation, TodoCreate, Priority
+from src.shared.schemas import TodoConfirmation, TodoCreate, Priority
 
 
 def render_chat_interface():

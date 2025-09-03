@@ -6,7 +6,7 @@ from typing import Any, Dict, List, Optional
 from datetime import datetime
 import uuid
 
-from ...shared.schemas import Todo, ChatResponse
+from src.shared.schemas import Todo, ChatResponse
 
 
 def initialize_session_state():

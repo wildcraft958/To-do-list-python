@@ -45,6 +45,10 @@ def test_session(test_engine):
     session = TestingSessionLocal()
     try:
         yield session
+        # Clear all data after each test
+        for table in reversed(Base.metadata.sorted_tables):
+            session.execute(table.delete())
+        session.commit()
     finally:
         session.close()
 

@@ -26,7 +26,12 @@ if [ ! -f ".env" ]; then
 fi
 
 # Load environment variables
-export $(cat .env | grep -v '^#' | xargs)
+set -a  # automatically export all variables
+source .env
+set +a  # stop automatically exporting
+
+# Add current directory to Python path
+export PYTHONPATH="${PWD}:${PYTHONPATH}"
 
 # Check if OpenRouter API key is set
 if [ -z "$OPENROUTER_API_KEY" ] || [ "$OPENROUTER_API_KEY" = "your_openrouter_api_key_here" ]; then
@@ -37,16 +42,12 @@ fi
 
 # Initialize database
 echo "🗄️  Initializing database..."
-cd src/backend
-python -c "from models.config import init_database; init_database()"
-cd ../..
+python -c "from src.backend.models.config import init_database; init_database()"
 
 # Start backend server in background
 echo "🔧 Starting FastAPI backend server..."
-cd src/backend
-uvicorn main:app --host 0.0.0.0 --port 8000 --reload &
+uvicorn src.backend.main:app --host 0.0.0.0 --port 8000 --reload &
 BACKEND_PID=$!
-cd ../..
 
 # Wait for backend to start
 echo "⏳ Waiting for backend to start..."
@@ -63,10 +64,8 @@ fi
 
 # Start frontend server
 echo "🎨 Starting Streamlit frontend..."
-cd src/frontend
-streamlit run app.py --server.port 8501 --server.address 0.0.0.0 &
+streamlit run src/frontend/app.py --server.port 8501 --server.address 0.0.0.0 &
 FRONTEND_PID=$!
-cd ../..
 
 # Wait for frontend to start
 echo "⏳ Waiting for frontend to start..."

@@ -5,11 +5,11 @@ import streamlit as st
 from typing import List, Optional
 from datetime import datetime
 
-from ..utils import (
+from src.frontend.utils import (
     get_api_client, update_todos, update_todo, remove_todo,
     set_todo_filter, get_filtered_todos, set_error, clear_error, get_error
 )
-from ...shared.schemas import Todo, TodoUpdate, Priority
+from src.shared.schemas import Todo, TodoUpdate, Priority
 
 
 def render_todo_list():
@@ -230,39 +230,38 @@ def render_todo_edit_modal(todo: Todo):
     st.session_state[f"edit_todo_{todo.id}"] = True
 
 
-@st.dialog("Edit Todo")
-def edit_todo_dialog(todo: Todo):
-    """Dialog for editing a todo"""
-    with st.form("edit_todo_form"):
-        title = st.text_input("Title", value=todo.title)
-        description = st.text_area("Description", value=todo.description or "")
-        
-        col1, col2 = st.columns(2)
-        
-        with col1:
-            priority = st.selectbox(
-                "Priority",
-                options=[1, 2, 3, 4],
-                index=todo.priority - 1,
-                format_func=lambda x: {1: "Low", 2: "Medium", 3: "High", 4: "Urgent"}[x]
-            )
-        
-        with col2:
-            due_date = st.datetime_input(
-                "Due Date",
-                value=todo.due_date if todo.due_date else None
-            )
-        
-        col1, col2 = st.columns(2)
-        
-        with col1:
-            if st.form_submit_button("💾 Save Changes", type="primary"):
-                update_todo_item(todo.id, title, description, priority, due_date)
-                st.rerun()
-        
-        with col2:
-            if st.form_submit_button("❌ Cancel"):
-                st.rerun()
+# def edit_todo_dialog(todo: Todo):
+#     """Dialog for editing a todo"""
+#     with st.form("edit_todo_form"):
+#         title = st.text_input("Title", value=todo.title)
+#         description = st.text_area("Description", value=todo.description or "")
+#         
+#         col1, col2 = st.columns(2)
+#         
+#         with col1:
+#             priority = st.selectbox(
+#                 "Priority",
+#                 options=[1, 2, 3, 4],
+#                 index=todo.priority - 1,
+#                 format_func=lambda x: {1: "Low", 2: "Medium", 3: "High", 4: "Urgent"}[x]
+#             )
+#         
+#         with col2:
+#             due_date = st.datetime_input(
+#                 "Due Date",
+#                 value=todo.due_date if todo.due_date else None
+#             )
+#         
+#         col1, col2 = st.columns(2)
+#         
+#         with col1:
+#             if st.form_submit_button("💾 Save Changes", type="primary"):
+#                 update_todo_item(todo.id, title, description, priority, due_date)
+#                 st.rerun()
+#         
+#         with col2:
+#             if st.form_submit_button("❌ Cancel"):
+#                 st.rerun()
 
 
 def update_todo_item(todo_id: int, title: str, description: str, priority: int, due_date):

@@ -6,7 +6,7 @@ import streamlit as st
 from typing import List, Optional, Dict, Any
 from datetime import datetime
 
-from ...shared.schemas import (
+from src.shared.schemas import (
     Todo, TodoCreate, TodoUpdate, ChatRequest, ChatResponse, 
     TodoConfirmation, Priority
 )

@@ -5,12 +5,12 @@ import streamlit as st
 import os
 from datetime import datetime
 
-from .utils import (
+from src.frontend.utils import (
     initialize_session_state, get_api_client, set_api_connected, 
     is_api_connected, set_current_page, get_current_page, set_error,
     get_session_summary
 )
-from .components import (
+from src.frontend.components import (
     render_chat_interface, render_chat_sidebar,
     render_todo_list, render_todo_sidebar,
     render_dashboard, render_dashboard_sidebar

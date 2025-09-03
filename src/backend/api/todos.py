@@ -2,7 +2,7 @@
 Todo API endpoints.
 """
 from typing import List, Optional
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Path
 from sqlalchemy.orm import Session
 
 from ..models import get_db
@@ -198,7 +198,7 @@ async def get_overdue_todos(db: Session = Depends(get_db)):
 
 @router.get("/upcoming/{hours}", response_model=TodoListResponse)
 async def get_upcoming_todos(
-    hours: int = Query(24, ge=1, le=168, description="Hours ahead to check for upcoming todos"),
+    hours: int = Path(description="Hours ahead to check for upcoming todos", ge=1, le=168),
     db: Session = Depends(get_db)
 ):
     """Get todos due within the specified number of hours"""
